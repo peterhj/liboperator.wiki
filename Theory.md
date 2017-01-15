@@ -25,3 +25,9 @@ The transpose Jacobian-vector product reduces the gradients along the batch dime
 Applying a directional derivative to the backward operator, we can recover a Hessian-vector product. In fact, there are multiple Hessian-vector products that are computed, i.e. one per batch element. We denote the 3-dimensional batch-Hessian by `H(3)`. Recovering the traditional Hessian-vector product requires contracting `H(3)` by both the direction `p` and the batch weights `v` along the respective dimensions.
 
     H(3) . p . v <- rbwd(op)
+
+## Diagonal Hessian-vector product
+
+Replacing first derivatives with second derivatives in the Jacobian creates a diagonal batch-Hessian. The diagonal Hessian-vector product is the reduction of the full batch-diagonal Hessian.
+
+    diag(H(3))^T . v <- bwd2(op)
