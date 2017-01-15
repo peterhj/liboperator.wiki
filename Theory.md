@@ -16,7 +16,7 @@ With a batch size of B and a parameter dimension of D, the Jacobian is conventio
 
 ## Transpose Jacobian-vector product
 
-The transpose Jacobian-vector product reduces the gradients along the batch dimension. Typically, the vector weights consist of ones so that gradients are just being summed, but there are situations where we want the product `J^T . J` (usually natural gradient or Gauss-Newton methods). The backward operator yields this product.
+The transpose Jacobian-vector product reduces the gradients along the batch dimension. Typically, the vector weights consist of ones so that gradients are just being summed, but there are situations where we want the product `J^T . diag(v) . J` (usually natural gradient or Gauss-Newton methods). The backward operator yields this product.
 
     J^T . v <- bwd(op)
 
