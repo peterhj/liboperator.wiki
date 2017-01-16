@@ -4,7 +4,7 @@ The most straightforward calculation is the forward operator, which produces a b
 
     y <- fwd(op)
 
-The scalar batch loss is typically a weighted sum of the components of the vector loss, or an inner product.
+The scalar loss is typically an inner product of the vector batch loss with a weight.
 
     L <- y^T . w
 
